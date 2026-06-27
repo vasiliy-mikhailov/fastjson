@@ -55,7 +55,7 @@ public class ArraySerializer implements ObjectSerializer {
                 Object item = array[i];
 
                 if (item == null) {
-                    if (out.isEnabled(SerializerFeature.WriteNullStringAsEmpty) && object instanceof String[]) {
+                    if (out.isEnabled(SerializerFeature.WriteNullStringAsEmpty) && componentType == String.class) {
                         out.writeString("");
                     } else {
                         out.append("null");
