@@ -288,6 +288,9 @@ public class MiscCodec implements ObjectSerializer, ObjectDeserializer {
                 }
 
                 if (clazz == Map.Entry.class) {
+                   if (jsonObject.isEmpty()) {
+                       return null;
+                   }
                    return (T) jsonObject.entrySet().iterator().next();
                 }
 
